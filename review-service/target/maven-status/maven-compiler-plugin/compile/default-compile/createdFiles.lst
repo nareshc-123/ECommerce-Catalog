@@ -1,0 +1,4 @@
+com\ecommerce\review\controller\ReviewController.class
+com\ecommerce\review\repository\ReviewRepository.class
+com\ecommerce\review\entity\Review.class
+com\ecommerce\review\ReviewApplication.class

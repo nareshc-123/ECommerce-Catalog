@@ -1,0 +1,6 @@
+com\ecommerce\inventory\entity\Inventory.class
+com\ecommerce\inventory\controller\InventoryController.class
+com\ecommerce\inventory\InventoryApplication.class
+com\ecommerce\inventory\config\SecurityConfig.class
+com\ecommerce\inventory\repository\InventoryRepository.class
+com\ecommerce\inventory\config\JwtAuthFilter.class
