@@ -1,9 +1,10 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { createRoot } from 'react-dom/client' // ✅ Change this line
 import App from './App.jsx'
-import './index.css' // Optional, remove if you don't have css
+import './index.css' 
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+// ✅ Use createRoot directly, not ReactDOM.createRoot
+createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,

@@ -38,6 +38,15 @@ public class AuthService {
         Map<String, Object> claims = new HashMap<>();
         return createToken(claims, username);
     }
+    // Inside AuthService class
+
+@Autowired
+ // Assuming you have this
+
+public UserCredential findByName(String username) {
+    return repository.findByName(username)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+}
 
     private String createToken(Map<String, Object> claims, String userName) {
         byte[] keyBytes = Decoders.BASE64.decode(secret);

@@ -14,14 +14,23 @@ const Navbar = () => {
 
     return (
         <nav style={styles.nav}>
-            <h1 style={{ color: 'white', margin: 0 }}>MicroShop</h1>
+            <Link to="/" style={{ textDecoration: 'none' }}>
+                <h1 style={{ color: 'white', margin: 0 }}>MicroShop</h1>
+            </Link>
             
             <div style={{ display: 'flex', alignItems: 'center' }}>
                 {token ? (
                     // --- LINKS FOR LOGGED IN USERS ---
                     <>
                         <Link to="/" style={styles.link}>Catalog</Link>
-                        <Link to="/admin" style={styles.link}>Admin Dashboard</Link> 
+                        
+                        <Link to="/dashboard" style={styles.link}>My Dashboard</Link>
+                        
+                        <Link to="/cart" style={styles.link}>Cart</Link>
+
+                        {/* Ideally, check roles here before showing Admin */}
+                        <Link to="/admin" style={styles.link}>Admin</Link> 
+                        
                         <button onClick={handleLogout} style={styles.btn}>Logout</button>
                     </>
                 ) : (

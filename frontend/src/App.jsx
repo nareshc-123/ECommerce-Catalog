@@ -6,7 +6,8 @@ import Register from './pages/Register';
 import ProductList from './pages/ProductList';
 import ProductDetail from './pages/ProductDetail';
 // Ensure this file exists in your src/pages folder, or remove this line
-import AdminPage from './pages/AdminPage'; 
+import AdminPage from './pages/AdminPage';
+import UserDashboard from './pages/UserDashboard'; 
 
 // ✅ FIX 1: Create a Wrapper Component for protection
 // This checks the token *every time* a user tries to access the route
@@ -24,23 +25,28 @@ function App() {
                 <Routes>
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
-                    
+
                     {/* ✅ FIX 3: Use the ProtectedRoute wrapper */}
                     <Route path="/" element={
                         <ProtectedRoute>
                             <ProductList />
                         </ProtectedRoute>
                     } />
-                    
+
                     <Route path="/products/:id" element={
                         <ProtectedRoute>
                             <ProductDetail />
                         </ProtectedRoute>
                     } />
-                    
+
                     <Route path="/admin" element={
                         <ProtectedRoute>
                             <AdminPage />
+                        </ProtectedRoute>
+                    } />
+                    <Route path="/dashboard" element={
+                        <ProtectedRoute>
+                            <UserDashboard />
                         </ProtectedRoute>
                     } />
                 </Routes>
